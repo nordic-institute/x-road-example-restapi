@@ -124,7 +124,7 @@ openssl req -x509 -newkey rsa:4096 -days 365 -nodes \
 You can create a Docker image to run the application inside a container, using the provided Dockerfile:
 
 ```bash
-docker build -t example-restapi .
+docker build -t xrddev-example-restapi-dev .
 ```
 
 **Run the image:**
@@ -135,19 +135,19 @@ docker build -t example-restapi .
 * To run the application using `default` profile (`HTTP`):
 
 ```bash
-docker run -p 8080:8080 example-restapi
+docker run -p 8080:8080 xrddev-example-restapi-dev
 ```
 
 * To run the application using `https` profile:
 
 ```bash
-docker run -p 8443:8443 -e SPRING_PROFILES_ACTIVE='https' example-restapi
+docker run -p 8443:8443 -e SPRING_PROFILES_ACTIVE='https' xrddev-example-restapi-dev
 ```
 
 * To run the application using `mtls` profile:
 
 ```bash
-docker run -p 8443:8443 -e SPRING_PROFILES_ACTIVE='https,mtls' example-restapi
+docker run -p 8443:8443 -e SPRING_PROFILES_ACTIVE='https,mtls' xrddev-example-restapi-dev
 ```
 
 ---
