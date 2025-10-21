@@ -4,7 +4,7 @@ spring:
       pem:
         web-server:
           truststore:
-            certificate: ${SSL_TRUSTSTORE_CERTIFICATE:classpath:keystore/client/pem/certificate.pem}
+            certificate: ${CLIENT_CERTIFICATE:classpath:keystore/pem/client-certificate.pem}
 
 server:
   ssl:
