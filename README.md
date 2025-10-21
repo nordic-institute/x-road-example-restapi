@@ -5,7 +5,7 @@ The X-Road Example REST API demonstrates an implementation of a REST API service
 ## Table of Contents <!-- omit in toc -->
 
 - [Software Requirements](#software-requirements)
-- [Profiles](#profiles)
+- [Running the application locally](#running-the-application-locally)
   - [Default (HTTP)](#default-http)
   - [HTTPS](#https)
   - [mTLS (HTTPS + mutual TLS)](#mtls-https--mutual-tls)
@@ -17,11 +17,14 @@ The X-Road Example REST API demonstrates an implementation of a REST API service
 * Java 17 or later
 * Docker (*optional*)
 
-## Profiles
+## Running the application locally
+
+The fastest and easiest way to try out the application is by using the Spring Boot Gradle plugin. The only requirement
+is to have Java 17 or later installed on your machine. You can select which profile to run base on required scenario.
 
 ### Default (HTTP)
 
-Runs the application with no SSL/TLS.
+Runs the application using HTTP protocol (without SSL/TLS).
 
 **Run:**
 
@@ -151,8 +154,10 @@ docker run -p 8443:8443 -e SPRING_PROFILES_ACTIVE='https,mtls' example-restapi
 
 ## Running the application inside Docker Compose or K8s
 
-* To run the application inside Docker Compose or Kubernetes, with `https` or `mtls` profiles, make sure to generate the required certificates first or provide your own certificates.  
-* Make sure to mount certificates into the container to the `/app/keystore/pem/` folder using volume mounts.  
+> [!NOTE]
+> To run the application using `https` or `mtls` profiles inside the Docker container, make sure to generate the required certificates first or provide your own certificates.  
+
+* Make sure to mount the certificates into the container using volume mounts. For example, to `/app/keystore/pem/` folder
 * The following variables are used to configure the keystore path:
 
 | Environment                 | Description                     | Required for `http` | Required for `https` | Required for `mtls` | Example                                  |
@@ -160,4 +165,3 @@ docker run -p 8443:8443 -e SPRING_PROFILES_ACTIVE='https,mtls' example-restapi
 | SSL_CERTIFICATE             | Path to server certificate file | No                  | Yes                  | Yes                 | /app/keystore/pem/server-certificate.pem |
 | SSL_CERTIFICATE_PRIVATE_KEY | Path to server private key file | No                  | Yes                  | Yes                 | /app/keystore/pem/server-private-key.pem |
 | CLIENT_CERTIFICATE          | Path to client certificate file | No                  | No                   | Yes                 | /app/keystore/pem/client-certificate.pem |
-
