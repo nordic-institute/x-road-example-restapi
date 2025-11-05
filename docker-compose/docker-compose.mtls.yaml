@@ -7,6 +7,6 @@ services:
       SPRING_PROFILES_ACTIVE: 'https,mtls'
       SSL_CERTIFICATE: /certs/server-certificate.pem
       SSL_CERTIFICATE_PRIVATE_KEY: /certs/server-private-key.pem
-      CLIENT_CERTIFICATE: /certs/client-certificate.pem
+      CLIENT_CERTIFICATE: /certs/trusted-clients-bundle.pem
     volumes:
       - ../certs:/certs
