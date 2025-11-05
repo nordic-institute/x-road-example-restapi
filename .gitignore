@@ -38,3 +38,7 @@ out/
 
 ### Kotlin ###
 .kotlin
+
+### Certificates ###
+**/*.pem
+**/*.p12

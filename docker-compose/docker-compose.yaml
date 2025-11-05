@@ -1,5 +1,0 @@
-services:
-  restapi:
-    image: xrddev-example-restapi-dev
-    ports:
-      - "8080:8080"
