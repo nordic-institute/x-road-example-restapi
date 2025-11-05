@@ -1,0 +1,12 @@
+services:
+  restapi:
+    image: xrddev-example-restapi-dev
+    ports:
+      - "8443:8443"
+    environment:
+      SPRING_PROFILES_ACTIVE: 'https,mtls'
+      SSL_CERTIFICATE: /certs/server-certificate.pem
+      SSL_CERTIFICATE_PRIVATE_KEY: /certs/server-private-key.pem
+      CLIENT_CERTIFICATE: /certs/client-certificate.pem
+    volumes:
+      - ../certs:/certs
