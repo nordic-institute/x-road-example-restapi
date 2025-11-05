@@ -14,13 +14,13 @@ The X-Road Example REST API demonstrates an implementation of a REST API service
 
 ## Software Requirements
 
-* Java 17 or later
+* Java 21 or later
 * Docker (*optional*)
 
 ## Running the application locally
 
 The fastest and easiest way to try out the application is by using the Spring Boot Gradle plugin. The only requirement
-is to have Java 17 or later installed on your machine. You can select which profile to run base on required scenario.
+is to have Java 21 or later installed on your machine. You can select which profile to run base on required scenario.
 
 ### Default (HTTP)
 
