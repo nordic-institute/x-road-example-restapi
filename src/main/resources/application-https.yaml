@@ -4,8 +4,8 @@ spring:
       pem:
         web-server:
           keystore:
-            certificate: ${SSL_CERTIFICATE:classpath:keystore/pem/server-certificate.pem}
-            private-key: ${SSL_CERTIFICATE_PRIVATE_KEY:classpath:keystore/pem/server-private-key.pem}
+            certificate: file:${SSL_CERTIFICATE:certs/server-certificate.pem}
+            private-key: file:${SSL_CERTIFICATE_PRIVATE_KEY:certs/server-private-key.pem}
 
 server:
   port: 8443
