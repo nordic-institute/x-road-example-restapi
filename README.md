@@ -8,8 +8,9 @@ The X-Road Example REST API demonstrates an implementation of a REST API service
 - [Certificate Generation](#certificate-generation)
   - [HTTPS Certificates](#https-certificates)
   - [mTLS Certificates](#mtls-certificates)
-- [Application URLs](#application-urls)
 - [Running the Application](#running-the-application)
+  - [Supported Profiles](#supported-profiles)
+  - [Application URLs](#application-urls)
   - [Running Locally](#running-locally)
   - [Running with Docker](#running-with-docker)
   - [Running with Docker Compose](#running-with-docker-compose)
@@ -75,16 +76,25 @@ openssl req -x509 -newkey rsa:4096 -days 365 -nodes \
 
 **3. Generate PKCS12 file for browser import (optional):**
 
+> [!NOTE]
+> You will be prompted to enter an export password. This password will be required when importing the certificate into your browser. Follow your browser's official documentation on how to import certificates.
+
 ```bash
 openssl pkcs12 -export -in certs/client-certificate.pem -inkey certs/client-private-key.pem -out certs/client-certificate.p12
 ```
 
-> [!NOTE]
-> You will be prompted to enter an export password. This password will be required when importing the certificate into your browser. Follow your browser's official documentation on how to import certificates.
-
 ---
 
-## Application URLs
+## Running the Application
+
+### Supported Profiles
+
+The application supports three profiles:
+- **`default` (HTTP)**: No SSL/TLS - No certificate required
+- **`https`**: Enables HTTPS with a self-signed server certificate - Requires [HTTPS certificates](#https-certificates). Use for encrypted communication.
+- **`mtls`**: Enables mutual TLS (client certificate authentication) in addition to HTTPS - Requires [mTLS certificates](#mtls-certificates). Use for secure, authenticated connections (e.g., with X-Road Security Server).
+
+### Application URLs
 
 Once the application is running, you can access the following endpoints based on the active profile:
 
@@ -93,15 +103,6 @@ Once the application is running, you can access the following endpoints based on
 | HTTP    | 8080 | [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)   | [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)    | [http://localhost:8080/](http://localhost:8080/)   |
 | HTTPS   | 8443 | [https://localhost:8443/swagger-ui/index.html](https://localhost:8443/swagger-ui/index.html) | [https://localhost:8443/v3/api-docs](https://localhost:8443/v3/api-docs)  | [https://localhost:8443/](https://localhost:8443/) |
 | mTLS    | 8443 | [https://localhost:8443/swagger-ui/index.html](https://localhost:8443/swagger-ui/index.html) | [https://localhost:8443/v3/api-docs](https://localhost:8443/v3/api-docs)  | [https://localhost:8443/](https://localhost:8443/) |
-
----
-
-## Running the Application
-
-The application supports three profiles:
-- **`default` (HTTP)**: No SSL/TLS - No certificate required
-- **`https`**: Enables HTTPS with a self-signed server certificate - Requires [HTTPS certificates](#https-certificates). Use for encrypted communication.
-- **`mtls`**: Enables mutual TLS (client certificate authentication) in addition to HTTPS - Requires [mTLS certificates](#mtls-certificates). Use for secure, authenticated connections (e.g., with X-Road Security Server).
 
 ### Running Locally
 
