@@ -1,0 +1,11 @@
+spring:
+  ssl:
+    bundle:
+      pem:
+        web-server:
+          truststore:
+            certificate: file:${CLIENT_CERTIFICATE}
+
+server:
+  ssl:
+    client-auth: need

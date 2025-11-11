@@ -1,0 +1,14 @@
+spring:
+  ssl:
+    bundle:
+      pem:
+        web-server:
+          keystore:
+            certificate: file:${SSL_CERTIFICATE}
+            private-key: file:${SSL_CERTIFICATE_PRIVATE_KEY}
+
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    bundle: web-server
