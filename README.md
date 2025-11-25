@@ -124,11 +124,12 @@ The application supports three profiles:
 
 ### Environment variables
 
-| Variable                      | Description                      | Mandatory          | Example                             |
-|-------------------------------|----------------------------------|--------------------|-------------------------------------|
-| `SSL_CERTIFICATE`             | Path to server certificate file. | `https` and `mtls` | `/certs/server-certificate.pem`     |
-| `SSL_CERTIFICATE_PRIVATE_KEY` | Path to server private key file. | `https` and `mtls` | `/certs/server-private-key.pem`     |
-| `CLIENT_CERTIFICATE`          | Path to trusted clients bundle.  | `mtls`             | `/certs/trusted-clients-bundle.pem` |
+| Variable                                                                                                                    | Description                                                                                                       | Mandatory          | Example                                                                                                                                                                                                                                                                             |
+|-----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `SSL_CERTIFICATE`                                                                                                           | Path to server certificate file.                                                                                  | `https` and `mtls` | `/certs/server-certificate.pem`                                                                                                                                                                                                                                                     |
+| `SSL_CERTIFICATE_PRIVATE_KEY`                                                                                               | Path to server private key file.                                                                                  | `https` and `mtls` | `/certs/server-private-key.pem`                                                                                                                                                                                                                                                     |
+| `CLIENT_CERTIFICATE`                                                                                                        | Path to trusted clients bundle.                                                                                   | `mtls`             | `/certs/trusted-clients-bundle.pem`                                                                                                                                                                                                                                                 |
+| `RESTAPI_MEMBERS_0_CODE`,<br>`RESTAPI_MEMBERS_0_NAME`,<br>`RESTAPI_MEMBERS_0_MEMBERCLASS`,<br>`RESTAPI_MEMBERS_1_CODE`, ... | Optional. Override the default list of members. Set each member's properties using indexed environment variables. | No                 | `RESTAPI_MEMBERS_0_CODE=80419486`<br>`RESTAPI_MEMBERS_0_NAME=MTÜ Nordic Institute for Interoperability Solutions`<br>`RESTAPI_MEMBERS_0_MEMBERCLASS=NGO`<br>`RESTAPI_MEMBERS_1_CODE=12345678`<br>`RESTAPI_MEMBERS_1_NAME=Example Company OÜ`<br>`RESTAPI_MEMBERS_1_MEMBERCLASS=COM` |
 
 ### Application URLs
 
@@ -202,5 +203,24 @@ docker build -t xrddev-example-restapi-dev .
     -e SSL_CERTIFICATE_PRIVATE_KEY=/certs/server-private-key.pem \
     -e CLIENT_CERTIFICATE=/certs/trusted-clients-bundle.pem \
     -v $(pwd)/certs:/certs \
+    xrddev-example-restapi-dev
+  ```
+
+> [!TIP]
+> You can customize the members list using environment variables when running the Docker container.  
+> Supported `MEMBERCLASS` values are: `COM`, `GOV`, `NEE`, `NGO`.
+
+**Override members list using environment variables:**
+  ```bash
+  docker run -d -p 8080:8080 \
+    -e RESTAPI_MEMBERS_0_CODE=80419486 \
+    -e RESTAPI_MEMBERS_0_MEMBERCLASS=NGO \
+    -e RESTAPI_MEMBERS_0_NAME="MTÜ Nordic Institute for Interoperability Solutions" \
+    -e RESTAPI_MEMBERS_1_CODE=12345678 \
+    -e RESTAPI_MEMBERS_1_MEMBERCLASS=COM \
+    -e RESTAPI_MEMBERS_1_NAME="Example Company OÜ" \
+    -e RESTAPI_MEMBERS_2_CODE="202511-0001" \
+    -e RESTAPI_MEMBERS_2_MEMBERCLASS=GOV \
+    -e RESTAPI_MEMBERS_2_NAME="Example Governmental Organization" \
     xrddev-example-restapi-dev
   ```
