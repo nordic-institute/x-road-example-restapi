@@ -1,6 +1,5 @@
 package org.niis.example.restapi.core
 
-import jakarta.annotation.PostConstruct
 import org.niis.example.restapi.core.fault.MemberExistsException
 import org.niis.example.restapi.core.fault.MemberNotFoundException
 import org.springframework.stereotype.Service
@@ -28,9 +27,4 @@ class MemberService {
     }
 
     fun deleteMember(code: String) = members.remove(code)
-
-    @PostConstruct
-    fun init() {
-        addMember(Member("80419486", "MTÜ Nordic Institute for Interoperability Solutions", MemberClass.NGO))
-    }
 }

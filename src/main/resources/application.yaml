@@ -1,3 +1,9 @@
 spring:
   application:
     name: restapi
+
+restapi:
+  members:
+    - code: "80419486"
+      name: "MTÜ Nordic Institute for Interoperability Solutions"
+      memberClass: "NGO"
